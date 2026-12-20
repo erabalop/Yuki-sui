@@ -1,0 +1,223 @@
+/* =========================
+   YUKISUI - BASIC DESIGN
+========================= */
+
+/* 1. カラーと基本設定 */
+:root {
+  --navy: #172641;
+  --ivory: #F7F3EB;
+  --gold: #A78343;
+  --text: #333333;
+  --white: #FFFFFF;
+}
+
+/* 2. ページ全体 */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--text);
+  font-family: "Times New Roman", "Hiragino Mincho ProN",
+    "Yu Mincho", serif;
+  line-height: 1.8;
+}
+
+/* 3. ヘッダー */
+header {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  color: var(--gold);
+  font-size: 24px;
+  letter-spacing: 5px;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* 4. メインビジュアル */
+.hero {
+  background-color: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 7vw, 72px);
+  font-weight: normal;
+  letter-spacing: 5px;
+  line-height: 1.3;
+}
+
+.hero-description {
+  margin: 30px 0;
+}
+
+.hero-button {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--white);
+  text-decoration: none;
+  padding: 12px 32px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.hero-button:hover {
+  background-color: var(--gold);
+}
+
+/* 5. プロフィール */
+.profiles {
+  padding: 90px 8%;
+  text-align: center;
+}
+
+.profiles h2,
+.content-section h2 {
+  color: var(--navy);
+  font-size: 36px;
+  font-weight: normal;
+}
+
+.profile {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 40px 20px;
+  background-color: var(--white);
+  border-bottom: 3px solid var(--gold);
+}
+
+.profile h3 {
+  color: var(--navy);
+  font-size: 40px;
+  letter-spacing: 6px;
+  margin: 10px 0 0;
+}
+
+.member-color,
+.cat-title {
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+/* 6. その他のセクション */
+.content-section {
+  padding: 80px 8%;
+  text-align: center;
+  border-top: 1px solid #DED6C8;
+}
+
+/* 7. フッター */
+footer {
+  background-color: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 35px 20px;
+}
+
+footer p:first-child {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 20px;
+}
+
+/* 8. スマートフォン対応 */
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero {
+    padding: 85px 15px;
+  }
+
+  .profiles h2,
+  .content-section h2 {
+    font-size: 28px;
+  }
+}
+
+/* メインビジュアルの写真 */
+.hero-image {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: 420px;
+    object-fit: cover;
+    margin: 0 auto 40px;
+}
+
+
+/* スマホでトップ画像全体を表示 */
+@media (max-width: 600px) {
+  .hero-image {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+
+/* スマホ表示：プロフィールを同じ幅で縦に並べる */
+@media screen and (max-width: 800px) {
+  .profile-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 30px;
+  }
+
+  .profile {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+.profile-image {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 0 auto 25px;
+  border-radius: 4px;
+}
